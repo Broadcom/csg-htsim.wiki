@@ -1,7 +1,7 @@
 Once you clone the repo, the main source code of htsim is located in the sim directory, with the following files being relevant:
 * network.h, network.cpp
-* * Implementation of the base packet type which has a Route and attributes.
-* * The route specifies the list of next hops for this packet, and has an index that specifies the current location. It is typically a series of alternating queues and pipes.
+- * Implementation of the base packet type which has a Route and attributes.
+- * The route specifies the list of next hops for this packet, and has an index that specifies the current location. It is typically a series of alternating queues and pipes.
 * * packet.sendOn increments the index, finds the nextHop and calls receivePacket on that object (of type PacketSink).
 * * Packets have a destination address but that is only used when ECMP routing is used; otherwise the packet is source routed and the routed is determined at the source. When ECMP routing is used, the packet carries the route to the next switch; when the next hop is determined, the route associated with it is used by the packet.
 
