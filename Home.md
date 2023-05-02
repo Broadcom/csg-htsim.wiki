@@ -1,14 +1,14 @@
 Once you clone the repo, the main source code of htsim is located in the sim directory, with the following files being relevant:
-* `network.h, network.cpp`
+* `network.h`, `network.cpp`
     * Implementation of the base packet type which has a `Route` and attributes.
     * The route specifies the list of next hops for this packet, and has an index that specifies the current location. It is typically a series of alternating queues and pipes.
     * `packet.sendOn` increments the index, finds the nextHop and calls `receivePacket` on that object (of type `PacketSink`).
     * Packets have a destination address but that is only used when ECMP routing is used; otherwise the packet is source routed and the routed is determined at the source. When ECMP routing is used, the packet carries the route to the next switch; when the next hop is determined, the route associated with it is used by the packet.
 
-* `eventlist.h, eventlist.cpp`
+* `eventlist.h`, `eventlist.cpp`
     * Implementation of the eventloop that drives htsim - it offers two main functions: `sourceIsPending` (absolute time when event fires), and `sourceIsPendingRel`(relative time starting from now).
 
-* `queue.h, queue.cpp`
+* `queue.h`, `queue.cpp`
 
     * Implementation of basic queues; 
     * Exposes three main functions:
@@ -16,32 +16,32 @@ Once you clone the repo, the main source code of htsim is located in the sim dir
         * `beginService` simulates serialization for the first packet in queue; it registers a callback that elapses when the last byte of the packet has been serialized. When the callback expires, `doNextEvent` is called 
     * Each queue has a remote endpoint, which is logically the other end of the wire. This is set when the topology is created and is used to enable PAUSE packet transmission. 
 
-* `pipe.h, pipe.cpp`
+* `pipe.h`, `pipe.cpp`
     * Delays a packet by a specified time. Used to simulate wire and other latencies. 
 
-* `compositequeue.h, compositequeue.cpp`
+* `compositequeue.h`, `compositequeue.cpp`
     * Implementation of a trimming queue.
 
-* `queue_lossless_input.h, queue_lossless_input.cpp`
+* `queue_lossless_input.h`, `queue_lossless_input.cpp`
     * Implementation of lossless input buffering where only accounting is performed and triggering PFC for upstream switches.
     * The PFC thresholds are set as static class members and initialized to 0; code that uses the PFC thresholds must set these parameters before attempting to create a lossless queue.  
 
-* `switch.h, switch.cpp`
+* `switch.h`, `switch.cpp`
     * Implementation of a switch abstraction, mainly a collection of queues (the ports). 
 
-* `tcp.h, tcp.cpp`
+* `tcp.h`, `tcp.cpp`
     * Implementation of TCP NewReno endpoints. Traffic is unidirectional from TcpSrc to TcpSink (same for all protocols).
 
-* `ndp.h, ndp.cpp`
+* `ndp.h`, `ndp.cpp`
     * Implementation of ndp.
 
-* `swift.h, swift.cpp`
+* `swift.h`, `swift.cpp`
     * I mplementation of Swift CC over a TCP-like transport protocol (starting point NewReno).
 
-* roce.h, roce.cpp
+* `roce.h`, `roce.cpp`
     * Implementation of vanilla Roce - rate-based, go-back-N protocol. No verbs API implementations provided.
 
-* cbr.h, cbr.cpp
+* `cbr.h`, `cbr.cpp`
     * Constant bitrate sender and sink; no reliability implemented. 
 
 All transports by default send continuously (backlogged sources) until the simulation ends; alternatively, each source can be configured with a predefined flowsize after which it will stop sending. 
@@ -50,11 +50,11 @@ All transports by default send continuously (backlogged sources) until the simul
 
  * (Most) Logging is done in binary format to ensure logging does not slow down the experiments. 
  * Some logging is done as program output, mostly for debugging purposes. 
- * Parsing the logfile can be done using the parse_output executable in the sim directory.
+ * Parsing the logfile can be done using the `parse_output` executable in the sim directory.
  * Each object (source, queue, pipe) logs events if an appropriate logger is passed to it during creation. Logging can be really fine grained (i.e. per packet) or aggregate.
  * The most used loggers are the sinklogger that use sampling to report throughput at the receiver, and queuelogger that logs periodically queue stats.
 
-Experiments in htsim are created by writing a main_* file that creates the topology, endpoints
+Experiments in htsim are created by writing a `main_*` file that creates the topology, endpoints
 The `sim/tests` directory contains some example main files - these are mostly used as unit tests for the specific transport implementations (e.g. dumbbell for TCP, NDP, swift, etc).  
 
 The `datacenter` subdirectory contains the htsim components required to run datacenter experiments. The main additions from a functionality point of view are:
