@@ -6,23 +6,23 @@ Once you clone the repo, the main source code of htsim is located in the sim dir
     * Packets have a destination address but that is only used when ECMP routing is used; otherwise the packet is source routed and the routed is determined at the source. When ECMP routing is used, the packet carries the route to the next switch; when the next hop is determined, the route associated with it is used by the packet.
 
 * eventlist.h, eventlist.cpp
-* * Implementation of the eventloop that drives htsim - it offers two main functions: sourceIsPending (absolute time when event fires), and sourceIsPendingRel(relative time starting from now).
+    * Implementation of the eventloop that drives htsim - it offers two main functions: sourceIsPending (absolute time when event fires), and sourceIsPendingRel(relative time starting from now).
 
 * queue.h, queue.cpp
 
-* * Implementation of basic queues; 
-* * Exposes three main functions:
-* * * receivePacket is called when a packet arrives at a queue. Enqueues the packet or drops it if there is no buffer room left. If the queue is empty and the link is idle, then the packet begins transmission by calling beginService.
-* * * beginService simulates serialization for the first packet in queue; it registers a callback that elapses when the last byte of the packet has been serialized. When the callback expires, doNextEvent is called 
+    * Implementation of basic queues; 
+    * Exposes three main functions:
+        * receivePacket is called when a packet arrives at a queue. Enqueues the packet or drops it if there is no buffer room left. If the queue is empty and the link is idle, then the packet begins transmission by calling beginService.
+        * beginService simulates serialization for the first packet in queue; it registers a callback that elapses when the last byte of the packet has been serialized. When the callback expires, doNextEvent is called 
 
-* * the quantization code is implemented here and inherited by all specialized queues.
-* * Each queue has a remote endpoint, which is logically the other end of the wire. This is set when the topology is created and is used to enable PAUSE packet transmission. 
+    * the quantization code is implemented here and inherited by all specialized queues.
+    * Each queue has a remote endpoint, which is logically the other end of the wire. This is set when the topology is created and is used to enable PAUSE packet transmission. 
 
 * pipe.h, pipe.cpp
-* * Delays a packet by a specified time. Used to simulate wire and other latencies. 
+    * Delays a packet by a specified time. Used to simulate wire and other latencies. 
 
 * compositequeue.h, compositequeue.cpp
-* * Implementation of a trimming queue.
+    * Implementation of a trimming queue.
 
 * queue_lossless_input.h, queue_lossless_input.cpp
 * * Implementation of lossless input buffering where only accounting is performed and triggering PFC for upstream switches.
